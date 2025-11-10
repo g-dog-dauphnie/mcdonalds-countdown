@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>McDonald's Countdown</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f8f8f8;
+            color: #333;
+            text-align: center;
+        }
+        h1 {
+            color: #c00; /* McDonald's red */
+            font-size: clamp(1.5em, 5vw, 3em); /* Responsive sizing */
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        #countdown-timer {
+            font-size: clamp(3em, 10vw, 6em); /* Large, responsive timer */
+            font-weight: bold;
+            color: #ffc300; /* McDonald's gold/yellow */
+            padding: 20px 40px;
+            border: 5px solid #ffc300;
+            border-radius: 20px;
+            background-color: white;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="countdown-title"></h1> 
+    <div id="countdown-timer">00:00</div>
+
+    <script>
+        // --- 1. CONFIGURATION: SET YOUR COUNTDOWN HERE ---
+        // Set the total number of MINUTES you want to count down from.
+        // Change the '15' below to your desired countdown time!
+        const countdownMinutes = 15; 
+        
+        // --- 2. COUNTDOWN LOGIC ---
+
+        // Calculate the target time based on the configuration
+        const targetTime = new Date().getTime() + countdownMinutes * 60 * 1000;
+        
+        // Get the title and timer elements
+        const titleElement = document.getElementById('countdown-title');
+        const timerElement = document.getElementById('countdown-timer');
+
+        // Update the title immediately with the configured minutes
+        titleElement.textContent = `${countdownMinutes} minutes till McDonald's!`;
+
+        // Function to update the countdown every second
+        const updateCountdown = () => {
+            const now = new Date().getTime();
+            const distance = targetTime - now;
+
+            // Time calculations for minutes and seconds
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Format to ensure two digits (e.g., 05 instead of 5)
+            const formattedMinutes = String(minutes).padStart(2, '0');
+            const formattedSeconds = String(seconds).padStart(2, '0');
+
+            // Display the result
+            timerElement.textContent = `${formattedMinutes}:${formattedSeconds}`;
+
+            // When the countdown is finished
+            if (distance < 0) {
+                clearInterval(interval);
+                titleElement.textContent = "It's McDonald's Time! 🍔🍟";
+                timerElement.textContent = "00:00";
+            }
+        };
+
+        // Call the function once immediately to avoid a 1-second delay
+        updateCountdown();
+
+        // Update the countdown every 1 second
+        const interval = setInterval(updateCountdown, 1000);
+    </script>
+
+</body>
+</html>
